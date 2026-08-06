@@ -1,0 +1,9 @@
+{
+  "name": "org.hathawaymix.vdnativemsg",
+  "description": "Wayland Virtual Desktop Proxy",
+  "path": "/home/shane/scm/vdtabrouter/host/vdnativemsg.py",
+  "type": "stdio",
+  "allowed_extensions": [
+    "{662615b4-66ab-4b6b-a240-c517f4b5cb60}"
+  ]
+}

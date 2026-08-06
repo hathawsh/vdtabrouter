@@ -1,0 +1,18 @@
+{
+  "manifest_version": 2,
+  "name": "VD Tab Router",
+  "version": "1.0",
+  "description": "Routes external links to the active KWin virtual desktop.",
+  "permissions": [
+    "tabs",
+    "nativeMessaging"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "{662615b4-66ab-4b6b-a240-c517f4b5cb60}"
+    }
+  }
+}
