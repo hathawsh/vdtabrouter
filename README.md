@@ -39,7 +39,18 @@ The whole round trip takes a fraction of a second.
 
    This links the native-messaging host manifest into `~/.mozilla/native-messaging-hosts/`. The manifest points at the script inside this checkout, so keep the repository where it is (re-run the installer after editing the manifest's `path` if you move it).
 
-2. Load the extension in Firefox: open `about:debugging` → **This Firefox** → **Load Temporary Add-on…** → select `extension/manifest.json`.
+2. Install the extension. Either:
+
+   - **Signed .xpi (permanent):** in Firefox, open `about:addons` → gear icon → **Install Add-on From File…** and select the signed `.xpi`. To build one yourself, get [AMO API credentials](https://addons.mozilla.org/en-US/developers/addon/api/key/) and run:
+
+     ```sh
+     WEB_EXT_API_KEY='user:...' WEB_EXT_API_SECRET='...' \
+       npx web-ext sign --source-dir extension --channel unlisted
+     ```
+
+     The signed file lands in `web-ext-artifacts/`. (Change the `gecko.id` in `extension/manifest.json` first — an add-on ID can only be signed by the AMO account that first used it.)
+
+   - **Temporary (unloads on restart):** open `about:debugging` → **This Firefox** → **Load Temporary Add-on…** → select `extension/manifest.json`.
 
 ## Troubleshooting
 
